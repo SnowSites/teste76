@@ -1,0 +1,209 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "config": {
+      "catalog": {
+        ".read": "auth != null",
+        ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageCatalog').val() === true)"
+      }
+    },
+
+    "configuracoesGlobais": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageLayout').val() === true)",
+      "layout": {
+        "$key": {
+          ".validate": "newData.isString() || newData.isNumber() || newData.isBoolean() || !newData.exists()"
+        }
+      }
+    },
+
+    "notifications": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('sendNotifications').val() === true)",
+        "$notificationId": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('sendNotifications').val() === true)",
+          "message": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300" },
+          "title": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 80)" },
+          "type": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 40)" },
+          "createdAt": { ".validate": "newData.isNumber()" },
+          "read": { ".validate": "newData.isBoolean()" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+
+    "passwordResetRequests": {
+      ".read": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+      "$requestId": {
+        ".write": "auth != null",
+        "uid": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+        "username": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+        "displayName": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 80)" },
+        "email": { ".validate": "newData.isString() && newData.val().matches(/.+@.+\\..+/)" },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "status": { ".validate": "!newData.exists() || (newData.isString() && (newData.val() === 'pendente' || newData.val() === 'aprovado' || newData.val() === 'recusado'))" },
+        "resolvedAt": { ".validate": "!newData.exists() || newData.isNumber() || newData.val() === null" },
+        "resolvedBy": { ".validate": "!newData.exists() || newData.isString()" },
+        "resolvedByName": { ".validate": "!newData.exists() || newData.isString()" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "onlineStatus": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin')",
+        "lastActive": { ".validate": "newData.isNumber()" },
+        "displayName": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 80)" },
+        "tag": { ".validate": "!newData.exists() || (newData.isString() && (newData.val() === 'visitante' || newData.val() === 'Visitante' || newData.val() === 'aguias' || newData.val() === 'Águias' || newData.val() === 'AGUIAS' || newData.val() === 'hells' || newData.val() === 'admin' || newData.val() === 'ADMIN'))" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "usuarios": {
+      ".read": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+        "displayName": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+        },
+        "email": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().matches(/.+@.+\\..+/))"
+        },
+        "tag": {
+          ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+          ".validate": "newData.isString() && (newData.val() === 'visitante' || newData.val() === 'Visitante' || newData.val() === 'aguias' || newData.val() === 'Águias' || newData.val() === 'AGUIAS' || newData.val() === 'hells' || newData.val() === 'admin' || newData.val() === 'ADMIN')"
+        },
+        "role": {
+          ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+          ".validate": "newData.isString() && (newData.val() === 'admin' || newData.val() === 'user')"
+        },
+        "lastActive": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "!newData.exists() || newData.isNumber()"
+        },
+        "photoURL": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 500)"
+        },
+        "themeSettings": {
+          ".write": "auth != null && auth.uid === $uid",
+          "accent": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}$/)" },
+          "background": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}$/)" },
+          "text": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9A-Fa-f]{6}$/)" },
+          "$other": { ".validate": false }
+        },
+        "permissoes": {
+          ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+          "$perm": {
+            ".validate": "newData.isBoolean() && ($perm === 'viewDashboard' || $perm === 'manageUsers' || $perm === 'manageCatalog' || $perm === 'manageDossies' || $perm === 'exportData' || $perm === 'manageLayout' || $perm === 'sendNotifications' || $perm === 'viewAuditLogs')"
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "adminLogs": {
+      ".read": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('viewAuditLogs').val() === true)",
+      "$logId": {
+        ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('viewAuditLogs').val() === true)",
+        "action": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+        "actorUid": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+        "actorName": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 80)" },
+        "actorTag": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 20)" },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "details": {
+          "$detailKey": {
+            ".validate": "newData.isString() || newData.isNumber() || newData.isBoolean() || newData.val() === null"
+          }
+        },
+        "$other": { ".validate": "$other === 'action' || $other === 'actorUid' || $other === 'actorName' || $other === 'actorTag' || $other === 'createdAt' || $other === 'details'" }
+      }
+    },
+
+    "vendas": {
+      ".indexOn": ["registradoPorId"],
+      ".read": "auth != null",
+      "$saleId": {
+        ".read": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('tag').val() === 'aguias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'AGUIAS' || root.child('usuarios').child(auth.uid).child('tag').val() === 'Águias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'hells' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('exportData').val() === true || data.child('registradoPorId').val() === auth.uid)",
+        ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('tag').val() === 'aguias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'AGUIAS' || root.child('usuarios').child(auth.uid).child('tag').val() === 'Águias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'hells' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageDossies').val() === true || ((!data.exists() && newData.child('registradoPorId').val() === auth.uid) || (data.exists() && data.child('registradoPorId').val() === auth.uid && newData.child('registradoPorId').val() === auth.uid)))"
+      }
+    },
+
+    "organizacoes": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('tag').val() === 'aguias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'AGUIAS' || root.child('usuarios').child(auth.uid).child('tag').val() === 'Águias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'hells' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageDossies').val() === true)"
+    },
+
+    "dossies": {
+      ".read": "auth != null",
+      "$org": {
+        ".read": "auth != null",
+        ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('tag').val() === 'aguias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'AGUIAS' || root.child('usuarios').child(auth.uid).child('tag').val() === 'Águias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'hells' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageDossies').val() === true)",
+        ".indexOn": ["nome"]
+      }
+    },
+
+    "metas": {
+      ".read": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('tag').val() === 'aguias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'AGUIAS' || root.child('usuarios').child(auth.uid).child('tag').val() === 'Águias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'hells' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin')",
+      "$metaId": {
+        ".write": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+        "titulo": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+        "descricao": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 500)" },
+        "prazoDias": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 31" },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "createdByUid": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "createdByName": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 80)" },
+        "status": { ".validate": "!newData.exists() || (newData.isString() && (newData.val() === 'ativa' || newData.val() === 'encerrada'))" },
+        "weekKey": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 20)" },
+        "weekLabel": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 80)" },
+        "weekStartsAt": { ".validate": "!newData.exists() || newData.isNumber()" },
+        "weekEndsAt": { ".validate": "!newData.exists() || newData.isNumber()" },
+        "items": {
+          "$itemId": {
+            "id": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 80)" },
+            "nome": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+            "quantidade": { ".validate": "newData.isNumber() && newData.val() > 0" },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": "$other === 'titulo' || $other === 'descricao' || $other === 'prazoDias' || $other === 'createdAt' || $other === 'createdByUid' || $other === 'createdByName' || $other === 'status' || $other === 'items' || $other === 'weekKey' || $other === 'weekLabel' || $other === 'weekStartsAt' || $other === 'weekEndsAt'" }
+      }
+    },
+
+    "metaProgress": {
+      "$metaId": {
+        ".read": "auth != null && (root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('tag').val() === 'aguias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'AGUIAS' || root.child('usuarios').child(auth.uid).child('tag').val() === 'Águias' || root.child('usuarios').child(auth.uid).child('tag').val() === 'hells' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin')",
+        "$uid": {
+          ".read": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin' || root.child('usuarios').child(auth.uid).child('permissoes').child('manageUsers').val() === true)",
+          ".write": "auth != null && (auth.uid === $uid || root.child('usuarios').child(auth.uid).child('tag').val() === 'admin' || root.child('usuarios').child(auth.uid).child('tag').val() === 'ADMIN' || root.child('usuarios').child(auth.uid).child('role').val() === 'admin')",
+          "uid": { ".validate": "newData.isString() && newData.val() === $uid" },
+          "displayName": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 80)" },
+          "tag": { ".validate": "!newData.exists() || (newData.isString() && (newData.val() === 'visitante' || newData.val() === 'Visitante' || newData.val() === 'aguias' || newData.val() === 'Águias' || newData.val() === 'AGUIAS' || newData.val() === 'hells' || newData.val() === 'admin' || newData.val() === 'ADMIN'))" },
+          "notes": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 500)" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "startedAt": { ".validate": "newData.isNumber()" },
+          "completedAt": { ".validate": "!newData.exists() || newData.isNumber() || newData.val() === null" },
+          "status": { ".validate": "!newData.exists() || (newData.isString() && (newData.val() === 'em_andamento' || newData.val() === 'concluida'))" },
+          "images": {
+            "$imageId": {
+              ".validate": "newData.isString() && newData.val().length <= 400000"
+            }
+          },
+          "items": {
+            "$itemId": {
+              "atual": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+              "$other": { ".validate": false }
+            }
+          },
+          "$other": { ".validate": "$other === 'uid' || $other === 'displayName' || $other === 'tag' || $other === 'notes' || $other === 'updatedAt' || $other === 'startedAt' || $other === 'completedAt' || $other === 'status' || $other === 'images' || $other === 'items'" }
+        }
+      }
+    }
+  }
+}

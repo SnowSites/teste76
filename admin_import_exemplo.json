@@ -1,0 +1,9 @@
+{
+  "usuarios": {
+    "SEU_UID": {
+      "displayName": "Seu nome",
+      "tag": "admin",
+      "role": "admin"
+    }
+  }
+}
